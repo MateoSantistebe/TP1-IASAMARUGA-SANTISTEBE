@@ -1,20 +1,25 @@
 class Escena02 extends Escena {
 
-
     draw() {
-        background(240);
+        // fondo de pantalla
+        background(240); // color blanco
 
+        // texto centrado
         textAlign(CENTER, CENTER);
-        fill(0);
-        textSize(24);
-        text("Escena 02", width / 2, height / 2);
 
-        textSize(16);
-        fill(100);
-        text("Presioná ESPACIO para ir a la Escena 03", width / 2, height - 50);
+        // titulo
+        fill(0); // color negro
+        textSize(24); // tamaño
+        text("Escena 02", width / 2, height / 2); // posicion del texto
 
-        textSize(12);
-        fill(150);
-        text("Presioná ESC para volver al menú de escenas", width / 2, height - 30);
+        // avabnzar de escena
+        textSize(16); // tamaño
+        fill(100); // color gris
+        text("Presioná ESPACIO para ir a la Escena 03", width / 2, height - 50); // posicion del texto
+
+        // menu de navegacion
+        textSize(12); // tamaño
+        fill(150); // gris
+        text("Presioná ESC para volver al menú de escenas", width / 2, height - 30); // posicion del texto
     }
 }

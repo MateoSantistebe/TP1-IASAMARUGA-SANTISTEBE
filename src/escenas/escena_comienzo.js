@@ -1,57 +1,58 @@
 class EscenaComienzo extends Escena {
     draw() {
-        // Fondo
-        background(255); // Blanco
+        // fondo de pantalla
+        background(255); // fondo blanco
 
         // imagen de fondo
         if (imagenFondo) {
             push();
-            tint(255, 150); // Opacidad para que el texto se siga leyendo bien
-            image(imagenFondo, 0, 0, width, height);
+            tint(255, 150); // opacidad
+            image(imagenFondo, 0, 0, width, height); // llamo a la imagen
             pop();
         }
 
 
-        textAlign(CENTER, CENTER); //posicion
+        textAlign(CENTER, CENTER); // texto centrado
 
-        // Titulo de la obra
-        fill(0);
-        textSize(32);
-        text("T R A B A J O S   S E L E C C I O N A D O S", width / 2, height / 2 - 80);
+        // titulo
+        fill(0); // color negro
+        textSize(32); //tamaño
+        text("T R A B A J O S   S E L E C C I O N A D O S", width / 2, height / 2 - 80); // posicion del titulo
 
-        // info de la aplicacion
-        fill(0);
-        textSize(14);
-        text("Autor: Mateo Santistebe", width / 2, height / 2);
+        // info de la obra
+        fill(0); // color negro
+        textSize(14); // tamaño
+        text("Autor: Mateo Santistebe", width / 2, height / 2); // posicion del texto   
 
         // navegacion
-        fill(50);
-        textSize(18);
-        text("Presione ESPACIO para comenzar", width / 2, height / 2 + 80);
+        fill(50); // color gris
+        textSize(18); // tamaño
+        text("Presione ESPACIO para comenzar", width / 2, height / 2 + 80); // posicion del texto 
 
-        fill(80);
-        textSize(14);
-        text("Presione 'E' para ver el menu de escenas", width / 2, height / 2 + 120);
+        fill(80); // color gris
+        textSize(14); // tamaño
+        text("Presione 'E' para ver el menu de escenas", width / 2, height / 2 + 120); // posicion del texto 
     }
 
     keyTyped() {
         if (key === ' ') {
-            // reproducir musica
+            // si apreto espacio no solo sigue de escena tambien reproduce la muscia de fondo
             if (musicaFondo && !musicaFondo.isPlaying()) {
-                musicaFondo.loop();
+                musicaFondo.loop(); // loop 
             }
-            mundo.cambiarEscena(2);
+            mundo.cambiarEscena(2); // se mueve de escena
         } else if (key === 'e' || key === 'E') {
-            // reproducir musica
+            // si apreto la e no solo cambia al menu de navegacion tambien reproduce la muscia de fondo
             if (musicaFondo && !musicaFondo.isPlaying()) {
-                musicaFondo.loop();
+                musicaFondo.loop(); // loop
             }
-            mundo.cambiarEscena(1);
+            mundo.cambiarEscena(1); // se mueve de escena
         }
     }
 
     keyPressed() {
-        // Evitamos que la tecla ESC haga algo en la escena inicial
-        // (sobrescribe el comportamiento heredado de la clase Escena)
+        //este keyPressed es para sobreescribir el KeyPressed declarado en escena.js
+        // porque si no, puedo ir al menu de navegacion desde la pantalla
+        // escena principal (elmenu) con la tecla e y escape, lo cual no es la idea.
     }
 }

@@ -1,29 +1,31 @@
 class EscenaFinal extends Escena {
     draw() {
-        background(240); // limpia el fondo
+        // limpia el fondo de la escena anterior
+        background(240);
 
-        // imagen de fondo
+        // pongo la imagen de fondo
         if (imagenFondo) {
             push();
-            tint(255, 150); // Opacidad para que el texto se siga leyendo bien
-            image(imagenFondo, 0, 0, width, height);
+            tint(255, 150); // opacidad
+            image(imagenFondo, 0, 0, width, height); // ocupa todo el canvas
             pop();
         }
 
-        textAlign(CENTER, CENTER);
+        textAlign(CENTER, CENTER); // texto centrado
 
-        // texto final
-        fill(0);
-        textSize(32);
-        text("F I N", width / 2, height / 2 - 80);
+        // final
+        fill(0); // color negro
+        textSize(32); // tamaño
+        text("F I N", width / 2, height / 2 - 80); // posicion del texto
 
-        // volver al menu o al menu de navegacion
-        fill(50);
-        textSize(18);
-        text("ESPACIO para volver al menu principal", width / 2, height / 2 + 80);
+        //para volver al menu principal
+        fill(50); // color gris
+        textSize(18); // tamaño
+        text("ESPACIO para volver al menu principal", width / 2, height / 2 + 80); // posicion del texto
 
-        fill(80);
-        textSize(14);
+        //para volver al menu de navegacion
+        fill(80); // color gris
+        textSize(14); // tamaño
         text("ESC para volver al menu de navegacion", width / 2, height / 2 + 120);
     }
 }

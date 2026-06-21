@@ -49,4 +49,9 @@ class EscenaComienzo extends Escena {
             mundo.cambiarEscena(1);
         }
     }
+
+    keyPressed() {
+        // Evitamos que la tecla ESC haga algo en la escena inicial
+        // (sobrescribe el comportamiento heredado de la clase Escena)
+    }
 }

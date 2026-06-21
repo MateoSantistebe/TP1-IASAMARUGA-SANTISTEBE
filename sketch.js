@@ -7,7 +7,7 @@ function preload() {
   // imagen
   imagenFondo = loadImage('resources/images/digicamfx-original-2026-06-18T22-38-46 Topaz Gigapixel 4x scale.png');
   // sonido
-  musicaFondo = loadSound('resources/audios/02 Milk Man.flac');
+  //musicaFondo = loadSound('resources/audios/02 Milk Man.flac');
 }
 
 function setup() {
